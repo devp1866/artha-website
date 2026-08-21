@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://artha-website-devkumar.vercel.app"),
   title: "Artha — Personal Finance & Ledger Tracker",
   description: "Track your personal finances, ledgers, and wealth growth seamlessly with Artha.",
   openGraph: {
