@@ -33,9 +33,14 @@ export default function SupportPage() {
             </AccordionItem>
             
             <AccordionItem value="item-2">
-              <AccordionTrigger>How do I export my data?</AccordionTrigger>
+              <AccordionTrigger>How do I export or import my data?</AccordionTrigger>
               <AccordionContent>
-                Data ownership is yours. Go to <strong>Settings &gt; Data Export</strong> and tap &quot;Export as CSV.&quot; This will generate a spreadsheet of all your logged transactions and ledger entries that you can save or share.
+                <p className="mb-2">Data ownership is yours. Artha provides robust options for moving your data:</p>
+                <ul className="list-disc pl-5 space-y-2">
+                  <li><strong>Export CSV:</strong> Go to the <strong>History</strong> page and tap the top-right corner to download a full CSV of all your entries and details.</li>
+                  <li><strong>Generate PDF Insights:</strong> Go to the <strong>Insights</strong> page and tap the top-right corner to generate a PDF containing your Total Spent, Total Number of Transactions, Category Breakdown, and an Itemized Transaction list.</li>
+                  <li><strong>Import CSV:</strong> You can import your own CSV of expenses and manage your imports by navigating to <strong>Settings &gt; Manage Imports</strong>.</li>
+                </ul>
               </AccordionContent>
             </AccordionItem>
 
@@ -70,8 +75,13 @@ export default function SupportPage() {
               Fill out the form below or email us directly at <a href="mailto:devp1866@gmail.com" className="text-primary hover:underline">devp1866@gmail.com</a>.
             </p>
             
-            {/* Note: Replace YOUR_FORM_ID with the actual Formspree form ID */}
-            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="space-y-6">
+            {/* Note: Replace YOUR_WEB3FORMS_ACCESS_KEY with the actual key from web3forms.com */}
+            <form action="https://api.web3forms.com/submit" method="POST" className="space-y-6">
+              {/* Web3Forms Access Key from Environment */}
+              <input type="hidden" name="access_key" value={process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || ""} />
+              {/* Optional: Web3Forms honeypot for spam protection */}
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+              
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
                 <Input 
