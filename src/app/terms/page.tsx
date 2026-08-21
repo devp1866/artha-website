@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Artha",
@@ -8,6 +9,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="container mx-auto py-16 px-6 max-w-4xl">
+      <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors mb-8">
+        &larr; Back to Home
+      </Link>
       <div className="space-y-4 mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-primary">Terms of Service</h1>
         <p className="text-muted-foreground text-lg">Last Updated: August 21, 2026</p>
