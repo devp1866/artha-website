@@ -14,25 +14,26 @@ const geistMono = Geist_Mono({
 
 import { ThemeProvider } from "@/components/theme-provider";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+  "https://artha-website-devkumar.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://artha-website-devkumar.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: "Artha — Personal Finance & Ledger Tracker",
   description: "Track your personal finances, ledgers, and wealth growth seamlessly with Artha.",
   openGraph: {
     title: "Artha — Personal Finance & Ledger Tracker",
     description: "Track your personal finances, ledgers, and wealth growth seamlessly with Artha.",
-    url: "https://artha.app",
+    url: "/",
     siteName: "Artha",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Artha Logo",
-      },
-    ],
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Artha — Personal Finance & Ledger Tracker",
+    description: "Track your personal finances, ledgers, and wealth growth seamlessly with Artha.",
   },
 };
 

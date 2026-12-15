@@ -13,7 +13,10 @@ export function Footer() {
           </p>
         </div>
         
-        <div className="flex gap-6 text-sm font-medium text-muted-foreground">
+        <div className="flex flex-wrap justify-center gap-6 text-sm font-medium text-muted-foreground">
+          <Link href="/download" className="hover:text-primary transition-colors">
+            Download
+          </Link>
           <Link href="/about" className="hover:text-primary transition-colors">
             About
           </Link>

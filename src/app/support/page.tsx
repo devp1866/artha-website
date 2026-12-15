@@ -68,6 +68,17 @@ export default function SupportPage() {
                 On the login screen, tap the &quot;Forgot Password?&quot; link. Enter the email address associated with your Artha account, and we will send you a secure link to reset your password.
               </AccordionContent>
             </AccordionItem>
+
+            <AccordionItem value="item-6">
+              <AccordionTrigger>How do I install the Android APK (Auto Blocker / Play Protect)?</AccordionTrigger>
+              <AccordionContent>
+                While Artha is in direct beta testing outside Google Play, visit our{" "}
+                <Link href="/download" className="text-primary hover:underline font-medium">
+                  Download &amp; Install Guide
+                </Link>{" "}
+                for step-by-step instructions to disable Samsung Auto Blocker, allow unknown apps, and bypass Play Protect prompts safely.
+              </AccordionContent>
+            </AccordionItem>
           </Accordion>
         </div>
 

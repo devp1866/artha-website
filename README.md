@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Artha Website
+
+Official marketing, legal, support, and Android distribution website for **Artha** — Personal Finance & Ledger Tracker.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the website locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Android APK Distribution (Live GitHub Releases & Future Play Store)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+App distribution is configured in [src/lib/app-release.ts](./src/lib/app-release.ts) and [src/hooks/use-latest-android-release.ts](./src/hooks/use-latest-android-release.ts).
 
-## Learn More
+### 1. Live GitHub Releases (Current Default)
+By default, the website fetches the latest release metadata (`tag_name`, published date, file size, download URL, `SHA256SUMS.txt`, and Markdown changelog) directly from:
+`https://api.github.com/repos/devp1866/Artha-Flutter/releases/latest`
 
-To learn more about Next.js, take a look at the following resources:
+When publishing a new tag in `Artha-Flutter`:
+- Attach `artha-release.apk` (stable asset name for `/releases/latest/download/artha-release.apk`) and `SHA256SUMS.txt` (plus optionally the versioned APK such as `artha-v1.0.4-release.apk`).
+- Ensure **Set as the latest release** is checked (and **Set as a pre-release** is unchecked) on a **public** repository.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Environment Variables (`.env.local` & Vercel)
+- `NEXT_PUBLIC_ANDROID_SHA256`: Signing certificate SHA-256 fingerprint displayed on `/download`.
+- `NEXT_PUBLIC_GITHUB_RELEASE_REPO`: Optional override if releasing from a different public GitHub repo (defaults to `devp1866/Artha-Flutter`).
+- `NEXT_PUBLIC_APK_ASSET_NAME`: Optional APK filename override (defaults to `artha-release.apk`).
+- `NEXT_PUBLIC_PLAY_STORE_URL`: Set this when launching on Google Play to automatically switch primary CTAs to **Get it on Google Play**.
+- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`: Access key for the `/support` contact form.
+- `NEXT_PUBLIC_SITE_URL`: Canonical production URL (defaults to `https://artha-website-devkumar.vercel.app`).
